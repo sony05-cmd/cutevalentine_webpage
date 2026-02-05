@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Be My Valentine 💕</title>
+
+<style>
+  body {
+    margin: 0;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: wheat;
+    font-family: 'Comic Sans MS', 'Segoe UI', cursive, sans-serif;
+    overflow: hidden;
+  }
+
+  .card {
+    background: #FFB6C1;
+    padding: 40px 50px;
+    border-radius: 30px;
+    text-align: center;
+    width: 500px;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+    position: relative;
+    border: none;
+    animation: cardFloat 3s ease-in-out infinite;
+  }
+  
+
+  @keyframes cardFloat {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-10px); }
+  }
+
+  h1 {
+    color: brown;
+    animation: titleBounce 2s ease-in-out infinite;
+  }
+
+  @keyframes titleBounce {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+  }
+
+  p {
+    color: #555;
+    font-size: 14px;
+    margin-bottom: 30px;
+  }
+
+  .cat {
+    font-size: 60px;
+    margin-bottom: 10px;
+    display: inline-block;
+  }
+  button {
+    padding: 12px 24px;
+    border-radius: 25px;
+    border: none;
+    font-size: 16px;
+    cursor: pointer;
+    transition: all 0.3s;
+    font-weight: bold;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+  }
+
+  .button-container {
+    margin-top: 30px;
+    min-height: 80px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .yes {
+    background: green;
+    color: white;
+  }
+
+  .yes:hover {
+    transform: scale(1.1);
+    box-shadow: 0 6px 20px rgba(255, 105, 180, 0.5);
+  }
+
+  .no {
+    background: blue;
+    color: white;
+  }
+
+  .no:hover {
+    transform: scale(1.1);
+    box-shadow: 0 6px 20px rgba(255, 105, 180, 0.5);
+  }
+
+  #msg {
+    margin-top: 20px;
+    font-size: 20px;
+    color: #ff69b4;
+    display: none;
+    animation: celebrateBounce 0.6s ease-in-out infinite;
+  }
+
+  #celebration {
+    display: none;
+    text-align: center;
+  }
+
+  #celebration img {
+    width: 150px;
+    height: 150px;
+    margin-bottom: 20px;
+  }
+
+  #celebration h2 {
+    color: #8B4513;
+    font-size: 30px;
+    margin: 10px 0;
+    text-shadow: 2px 2px 4px rgba(139, 69, 19, 0.3);
+  }
+
+  #celebration p {
+    color: #654321;
+    font-size: 15px;
+    margin: 10px 0;
+  }
+
+  @keyframes celebrateBounce {
+    0%, 100% { transform: scale(1) rotate(0deg); }
+    25% { transform: scale(1.1) rotate(-3deg); }
+    75% { transform: scale(1.1) rotate(3deg); }
+  }
+
+  /* Floating hearts */
+  .heart {
+    position: absolute;
+    color: #ff69b4;
+    font-size: 20px;
+    animation: float 6s infinite;
+    opacity: 0.8;
+  }
+
+  @keyframes float {
+    0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+    100% { transform: translateY(800px) rotate(360deg); opacity: 0; }
+  }
+  img{
+    width: 150px;
+    height: 150px;
+    border-radius: 12px;
+    box-shadow:0 10px 10px rgba(0,0,0,0.1);
+  }
+</style>
+</head>
+
+<body>
+
+<div class="card">
+  <div class="cat"><img id="mainImage" src="bubu-dudu1.gif" alt="dudu"></div>
+  <h1 id="mainTitle">Will you be my mine 🥹? </h1>
+  <p>You make my days brighter just by being you ✨</p>
+
+  <div class="button-container">
+    <button class="yes" id="yesBtn" onclick="yesClicked()">Yes</button>
+    <button class="no" id="noBtn"  onclick="noClicked()">No</button>
+  </div>
+
+  <div id="celebration">
+    <img id="celebrationGif" src="peluk.gif" alt="celebration">
+    <h2>Happy Valentine Day 😁☺️</h2>
+    <p> You're my safe place, my smile, and my forever kind of love 💕</p>
+  </div>
+</div>
+
+<script>
+  let noCount = 0;
+  
+  const sadMessages = [
+    "Think again...😭",
+    "Are you sure?😡",
+    "See This 🥱",
+  ];
+  
+  const sadImages = [
+    "bubu-dudu-sseeyall.webp",
+    "dudu-dudu-angry.gif",
+    "cute-cat.gif",
+  ];
+
+  function noClicked() {
+    if (noCount < 3) {
+      document.getElementById("mainTitle").textContent = sadMessages[noCount];
+      document.getElementById("mainImage").src = sadImages[noCount];
+      
+      // Make Yes button bigger
+      const yesBtn = document.getElementById("yesBtn");
+      const newSize = 1.5 + (noCount * 0.5); // Grows by 50% each click
+      yesBtn.style.transform = `scale(${newSize})`;
+      yesBtn.style.zIndex = "10";
+      
+      noCount++;
+      
+      // Hide No button when Yes gets big enough
+      if (noCount >= 3) {
+        document.getElementById("noBtn").style.display = "none";
+      }
+    }
+  }
+
+  function yesClicked() {
+    // Hide everything except the celebration
+    document.querySelector(".cat").style.display = "none";
+    document.getElementById("mainTitle").style.display = "none";
+    document.querySelector("p").style.display = "none";
+    document.querySelector(".button-container").style.display = "none";
+    
+    // Show celebration
+    document.getElementById("celebration").style.display = "block";
+  }
+
+  // Create floating hearts
+  const heartEmojis = ["💗", "💖", "💕", "💝", "💘"];
+  setInterval(() => {
+    const heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerHTML = heartEmojis[Math.floor(Math.random() * heartEmojis.length)];
+    
+    // Get card position to avoid placing hearts over it
+    const card = document.querySelector(".card");
+    const cardRect = card.getBoundingClientRect();
+    
+    let heartX;
+    // Place hearts either on left or right side of the card
+    if (Math.random() < 0.5) {
+      // Left side
+      heartX = Math.random() * (cardRect.left - 50);
+    } else {
+      // Right side
+      heartX = cardRect.right + Math.random() * (window.innerWidth - cardRect.right - 50);
+    }
+    
+    heart.style.left = heartX + "px";
+    heart.style.top = "0px";
+    document.body.appendChild(heart);
+
+    setTimeout(() => {
+      heart.remove();
+    }, 6000);
+  }, 400);
+</script>
+
+</body>
+</html>
